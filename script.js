@@ -1,5 +1,6 @@
-let posts = [];
+let posts = JSON.parse(localStorage.getItem("posts")) || [];
 let editId = null;
+
 
 // Grab HTML elements so JavaScript can read and update them
 
@@ -15,7 +16,7 @@ const container = document.querySelector("#posts-container");
 
 
 function showPosts() {
-    
+    localStorage.setItem("posts", JSON.stringify(posts));
     container.innerHTML = "";
 
     for (let i = 0; i < posts.length; i++) {
@@ -33,7 +34,6 @@ function showPosts() {
 }
 
 // Handle form submission to validate inputs and create or update a post
-
 form.addEventListener("submit", function (e) {
     e.preventDefault();
     const title = titleInput.value.trim();
