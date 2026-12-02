@@ -39,7 +39,7 @@ form.addEventListener("submit", function (e) {
     const title = titleInput.value.trim();
     const content = contentInput.value.trim();
 
-    // Show red error messages if either box is empty  
+    // Show red error messages if either box is empty
     titleError.textContent = title === "" ? "Title is required." : "";
     contentError.textContent = content === "" ? "Content is required." : "";
     if (title === "" || content === "") return;
@@ -61,3 +61,29 @@ form.addEventListener("submit", function (e) {
     showPosts();
 });
 
+// Load a post's title and content into the form so the user can edit it
+function editPost(id) {
+    const post = posts.find((p) => p.id === id);
+    editId = id;
+    titleInput.value = post.title;
+    contentInput.value = post.content;
+    submitBtn.textContent = "Update Post";
+    cancelBtn.classList.remove("hidden");
+}
+
+// Remove a post from the list by its ID and refresh the screen
+function deletePost(id) {
+    posts = posts.filter((p) => p.id !== id);
+    showPosts();
+}
+
+// Exit edit mode, clear the form, and hide the Cancel button
+cancelBtn.addEventListener("click", function () {
+    editId = null;
+    form.reset();
+    submitBtn.textContent = "Publish Post";
+    cancelBtn.classList.add("hidden");
+});
+
+// Display any saved posts as soon as the page loads
+showPosts();
