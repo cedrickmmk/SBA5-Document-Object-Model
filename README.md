@@ -1,6 +1,6 @@
-# Interactive Personal Blog Platform (SBA 5)
+# The Document Object Model(SBA 5)
 
-A client-side interactive personal blog application built with semantic HTML5, CSS3, and vanilla JavaScript. Users can create, read, edit, and delete blog posts with real-time form validation and automatic browser persistence using `localStorage`.
+A client side interactive personal blog application built with semantic HTML5, CSS3, and vanilla JavaScript. Users can create, read, edit, and delete blog posts with real-time form validation and automatic browser persistence using `localStorage`.
 
 ## Features
 * **Create Posts:** Add new blog entries with a title, body content, and automatic timestamp.
