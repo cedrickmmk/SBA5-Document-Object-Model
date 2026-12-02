@@ -32,3 +32,32 @@ function showPosts() {
     }
 }
 
+// Handle form submission to validate inputs and create or update a post
+
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const title = titleInput.value.trim();
+    const content = contentInput.value.trim();
+
+    // Show red error messages if either box is empty  
+    titleError.textContent = title === "" ? "Title is required." : "";
+    contentError.textContent = content === "" ? "Content is required." : "";
+    if (title === "" || content === "") return;
+
+    if (editId) {
+        // Update the existing post
+        const post = posts.find((p) => p.id === editId);
+        post.title = title;
+        post.content = content;
+        editId = null;
+        submitBtn.textContent = "Publish Post";
+        cancelBtn.classList.add("hidden");
+    } else {
+        // Add a brand-new post to the top of the list
+        posts.unshift({ id: Date.now().toString(), title: title, content: content });
+    }
+
+    form.reset();
+    showPosts();
+});
+
