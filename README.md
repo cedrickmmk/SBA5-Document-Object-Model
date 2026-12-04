@@ -24,23 +24,27 @@ A client side interactive personal blog application built with semantic HTML5, C
 ---
 ## Takeaways & Code Refactoring 
 
-### Simplifying `if / else` Statements with the Ternary Operator 
-During this project, I learned how to refactor multi-line `if / else` blocks into a concise, single-line expression using JavaScript's **ternary operator** (`condition ? valueIfTrue : valueIfFalse`) combined with arrow functions. This reduced repetitive lines of code and made UI state toggles much cleaner to read. 
+### Simplifying `if / else` loops into Single Line Arrow Functions 
+During this project, I learned how to replace multi-line `for` loops and `if / else` blocks with concise, single-line arrow functions using `.filter()` and `.find()`. For example, in `deletePost(id)` (line 76 of `script.js`), instead of looping through every post manually, I wrote a single line to keep all posts except the deleted one: 
 
-**Before (`if / else` block):**
+**Before (`for` loop with `if`statement):** 
+```javascript
+let updatedPosts = []; 
+for (let i = 0; i < posts.length; i++) {
+  if (posts[i].id !== id) {
+    updatedPosts.push(posts[i]); } } posts = updatedPosts;
+ ```
+
+**After (Exact code on line 76, Single-line arrow function in `script.js`):** 
 ```javascript 
-let buttonLabel;
-if (editingPostId) {
-  buttonLabel = "Update Post";
-} else {
-  buttonLabel = "Publish Post";
-} submitBtn.textContent = buttonLabel;
+posts = posts.filter((p) => p.id !== id);
+``` 
+
+I also learned how to condense `if / else` UI toggles (such as updating `submitBtn.textContent` based on `editId`) into a single-line ternary expression:
+```javascript 
+submitBtn.textContent = editId ? "Update Post" : "Publish Post";
 ```
 
-**After (Single-line ternary expression):**
-```javascript 
-submitBtn.textContent = editingPostId ? "Update Post" : "Publish Post";
-```
 ## Reflection Questions
 
 ### 1. How did you structure your data and manage application state in JavaScript?
