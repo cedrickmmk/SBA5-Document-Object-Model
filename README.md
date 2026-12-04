@@ -22,7 +22,7 @@ A client side interactive personal blog application built with semantic HTML5, C
 3. Open `index.html` in your browser (or launch with the **Live Server** extension).
 
 ---
-## Takeaways & Code Refactoring 
+## Kay Takeaways & Code Refactoring 
 
 ### Simplifying `if / else` loops into Single Line Arrow Functions 
 During this project, I learned how to replace multi-line `for` loops and `if / else` blocks with concise, single-line arrow functions using `.filter()` and `.find()`. For example, in `deletePost(id)` (line 76 of `script.js`), instead of looping through every post manually, I wrote a single line to keep all posts except the deleted one: 
