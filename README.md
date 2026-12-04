@@ -32,7 +32,10 @@ During this project, I learned how to replace multi-line `for` loops and `if / e
 let updatedPosts = []; 
 for (let i = 0; i < posts.length; i++) {
   if (posts[i].id !== id) {
-    updatedPosts.push(posts[i]); } } posts = updatedPosts;
+    updatedPosts.push(posts[i]);
+  }
+}
+posts = updatedPosts;
  ```
 
 **After (Exact code on line 76, Single-line arrow function in `script.js`):** 
