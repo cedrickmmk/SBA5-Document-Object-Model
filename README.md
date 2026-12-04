@@ -2,6 +2,8 @@
 
 A client side interactive personal blog application built with semantic HTML5, CSS3, and vanilla JavaScript. Users can create, read, edit, and delete blog posts with real-time form validation and automatic browser persistence using `localStorage`.
 
+##[Live Demo](https://cedrickmmk.github.io/SBA5-Document-Object-Model/)
+
 ## Features
 * **Create Posts:** Add new blog entries with a title, body content, and automatic timestamp.
 * **Edit & Update Posts:** Load any existing post back into the form to update its title or content, or cancel editing at any time.
@@ -20,7 +22,24 @@ A client side interactive personal blog application built with semantic HTML5, C
 3. Open `index.html` in your browser (or launch with the **Live Server** extension).
 
 ---
+## Takeaways & Code Refactoring 
 
+### Simplifying `if / else` Statements with the Ternary Operator 
+During this project, I learned how to refactor multi-line `if / else` blocks into a concise, single-line expression using JavaScript's **ternary operator** (`condition ? valueIfTrue : valueIfFalse`) combined with arrow functions. This reduced repetitive lines of code and made UI state toggles much cleaner to read. 
+**Before (`if / else` block):**
+```javascript 
+let buttonLabel;
+if (editingPostId) {
+  buttonLabel = "Update Post";
+} else {
+  buttonLabel = "Publish Post";
+} submitBtn.textContent = buttonLabel;
+```
+
+**After (Single-line ternary expression):**
+```javascript 
+submitBtn.textContent = editingPostId ? "Update Post" : "Publish Post";
+```
 ## Reflection Questions
 
 ### 1. How did you structure your data and manage application state in JavaScript?
