@@ -2,7 +2,7 @@
 
 A client side interactive personal blog application built with semantic HTML5, CSS3, and vanilla JavaScript. Users can create, read, edit, and delete blog posts with real-time form validation and automatic browser persistence using `localStorage`.
 
-##[Live Demo](https://cedrickmmk.github.io/SBA5-Document-Object-Model/)
+## [Live Demo](https://cedrickmmk.github.io/SBA5-Document-Object-Model/)
 
 ## Features
 * **Create Posts:** Add new blog entries with a title, body content, and automatic timestamp.
