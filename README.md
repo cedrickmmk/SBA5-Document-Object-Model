@@ -26,6 +26,7 @@ A client side interactive personal blog application built with semantic HTML5, C
 
 ### Simplifying `if / else` Statements with the Ternary Operator 
 During this project, I learned how to refactor multi-line `if / else` blocks into a concise, single-line expression using JavaScript's **ternary operator** (`condition ? valueIfTrue : valueIfFalse`) combined with arrow functions. This reduced repetitive lines of code and made UI state toggles much cleaner to read. 
+
 **Before (`if / else` block):**
 ```javascript 
 let buttonLabel;
